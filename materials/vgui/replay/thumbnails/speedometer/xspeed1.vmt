@@ -123,7 +123,10 @@ $nearstart 0.0
 $goodstart 0.0
 $goodend 0.0
 $nearend 0.0
-$signalmax -0.0005
+$signalmax 0.0005
+$fraction 0.0
+$fractionmax 1.0
+$nofraction 0.0
 $thousand 1000.0
 $two 2.0
 $three 3.0
@@ -885,15 +888,28 @@ Equals
 "srcVar1" "$speed"
 "resultVar" "$lastspeed"
 }
-WaterLOD // HUD signal, sent by the class configs: r_cheapwaterstart -0.012 is class 2 and switch 1. See the README
+WaterLOD // HUD signal, sent by the class configs: r_cheapwaterstart 1000.012 is class 2 and switch 1. See the README
 {
 "dummy" "0"
 }
-LessOrEqual // Signals are always negative. Maps only set 0 or more, so ignore those and keep the last signal
+Frac // Only the part after the decimal point is the signal
 {
-"lessEqualVar" "$cheapwaterstartdistance"
-"greaterVar" "$signal"
 "srcVar1" "$cheapwaterstartdistance"
+"resultVar" "$fraction"
+}
+LessOrEqual // Frac goes wrong on huge numbers (jump_sitood uses 99,999,999,999), so count those as no fraction
+{
+"lessEqualVar" "$fraction"
+"greaterVar" "$nofraction"
+"srcVar1" "$fraction"
+"srcVar2" "$fractionmax"
+"resultVar" "$fraction"
+}
+LessOrEqual // Maps only use whole numbers, so ignore those and keep the last signal
+{
+"lessEqualVar" "$signal"
+"greaterVar" "$fraction"
+"srcVar1" "$fraction"
 "srcVar2" "$signalmax"
 "resultVar" "$signal"
 }
