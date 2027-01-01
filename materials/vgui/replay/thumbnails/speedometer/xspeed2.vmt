@@ -44,90 +44,15 @@ $flashfade 200.0 // how fast the flash fades, in ms
 $flashdead 0.2 // ignore small wobbles, under 20% of $flashchange
 $flashscale 1.25 // 1 / (1 - $flashdead)
 
-$speed "0"
-$speed_int "0"
+$speed 0.0
+$speed_int 0.0
 
-$const_thou	"1000"
-$const_hund	"100"
-$const_ten	"10"
-
-$pastpos "[0.0 0.0 0.0]"
-$pastposX .0
-$pastposY .0
-$currentposX .0
-$currentposY .0
-$subposX .0
-$subposY .0
-$zero 0
-$addsvelocity 0
+$const_thou	1000.0
+$const_hund	100.0
+$const_ten	10.0
+$zero 0.0
 $half 0.5
-$initguess 1
-$right 0.0
-$guessholder 0.0
-$one 1
-$tiny 0.0001
-$refreshrate 66
-$clock 0.0
-$lastclock 0.0
-$clockdiff 0.0
-$airhold 25 // ignore changes up to 5 hu/s in the air (5 x 5)
-$jumplimit 625 // changes over 25 hu/s count as sudden (25 x 25)
-$waitlimit 400 // keep timing until the change is under 20 hu/s (20 x 20), so one near $jumplimit cannot restart the wait
-$jumpwait 441 // show a doubtful sudden change after 21 ms (21 x 21)
-$dttrust 0.01 // frame time may be off by 10% (0.1 x 0.1)
-$sizetrust 0.0225 // sudden changes under 15% are doubtful (0.15 x 0.15)
-$dtblend 0.1
-$dtusual 0.005
-$dtoff 0.0
-$dtoff2 0.0
-$dtlimit 0.0
-$sizelimit 0.0
-$gravstep 6
-$dtsquared 0.0
-$dt 0.01
-$dttemp 0.0
-$gravfix 0.0
-$reading 0.0
-$smallshow 0.0
-$bigshow 0.0
-$now 0.0
-$since 0.0
-$waiting 0.0
-$waited 0.0
-$holdlimit 0.0
-$change 0.0
-$playerspeed .0
-$playerspeed2 .0
-$frametime .0
-$posx2 .0
-$posy2 .0
-$posz2 .0
-$distmovesumtemp .0
-$pastposZ .0
-$currentposZ .0
-$subposZ .0
-$hd2 .0
-$lastspeed 0.0
-$gained 0.0
-$part 0.0
-$span 0.0
-$fastspeed 288.0
-$cheapwaterstartdistance 0.0
-$cheapwaterenddistance 0.0
-$signal 0.0
-$switches 0.0
-$class 0.0
-$runspeed 240.0
-$projectile 0.0
-$nearstart 0.0
-$goodstart 0.0
-$goodend 0.0
-$nearend 0.0
-$signalmax 0.0005
-$fraction 0.0
-$fractionmax 1.0
-$nofraction 0.0
-$thousand 1000.0
+$one 1.0
 $two 2.0
 $three 3.0
 $four 4.0
@@ -135,20 +60,94 @@ $five 5.0
 $six 6.0
 $seven 7.0
 $eight 8.0
-$moved 0.0
-$movedat 0.0
-$clockms 0.0
-$idle 0.0
+$tiny 0.0001
+
+$pos "[0 0 0]"
+$lastpos "[0 0 0]"
+$step "[0 0 0]"
+$step2 "[0 0 0]"
+$stepZ 0.0
+$posx2 0.0
+$posy2 0.0
+$posz2 0.0
+$hd2 0.0
+$dist2 0.0
+$playerspeed 0.0
+$playerspeed2 0.0
+$now 0.0
+$lastnow 0.0
+
+$ground 0.0 // 1 while walking. The game then reports no vertical speed, even on slopes, so height changes are ignored
+$groundcheck 2025.0 // check every 45 ms (45 x 45)
+$groundsteady 230400.0 // start only at a steady speed: speed squared within 480, so 1 hu/s at 240 (480 x 480). In the air, gravity keeps changing it
+$groundjump 2500000000.0 // a jump adds about 80000 to your speed squared. Over 50000 means you left the ground (50000 x 50000)
+$groundweight "[1002000 1002000 500000]" // all of the horizontal distance (and 0.2% extra for rounding) plus half the vertical. x 1000000 because the time is in ms
+$gpos "[0 0 0]"
+$gtime 0.0
+$gpath 0.0
+$gspeed2 0.0
+$gdone 0.0
+$gnew 0.0
+
+$frametime 0.0
+$speed2 0.0
+$guess 1.0
+$lastguess 1.0
+$temp 0.0
+$dtsquared 0.0
+$dt 0.01
+$lastdt 0.005
+$dtusual 0.005
+$dtblend 0.1
+$dttrust 0.01 // frame time may be off by 10% (0.1 x 0.1)
+$dtoff 0.0
+$dtoff2 0.0
+$gravstep 6.0
 $repeat 0.0
 $repeatlimit 60.0 // ms without movement before believing you really stopped
-$lastguess 0.0
-$lastdt 0.005
-$lastposz2 0.0
-$lastnow 0.0
+$movedat 0.0
+
+$refreshrate 66.0
+$clock 0.0
+$lastclock 0.0
+$airhold 25.0 // ignore changes up to 5 hu/s in the air (5 x 5)
+$jumplimit 625.0 // changes over 25 hu/s count as sudden (25 x 25)
+$waitlimit 400.0 // keep timing until the change is under 20 hu/s (20 x 20), so one near $jumplimit cannot restart the wait
+$jumpwait 441.0 // show a doubtful sudden change after 21 ms (21 x 21)
+$sizetrust 0.0225 // sudden changes under 15% are doubtful (0.15 x 0.15)
+$reading 0.0
+$change 0.0
+$limit 0.0
+$hold 0.0
+$smallshow 0.0
+$bigshow 0.0
+$since 0.0
+$waiting 0.0
+$waited 0.0
+$lastspeed 0.0
+$gained 0.0
+
+$cheapwaterstartdistance 0.0
+$cheapwaterenddistance 0.0
+$fraction 0.0
+$signal 0.0
+$signalmax 0.0005
+$class 0.0
+$runspeed 240.0
+$fastspeed 288.0
+$projectile 0.0
+$nearstart 0.0
+$goodstart 0.0
+$goodend 0.0
+$nearend 0.0
+
+$part 0.0
+$span 0.0
 $faded 0.0
 $trend 0.0
 $strength 0.0
 $blend "[0 0 0]"
+$fromcolor "[1 1 1]"
 $colorstep "[0 0 0]"
 $basecolor "[1 1 1]"
 $rangecolor "[1 1 1]"
@@ -159,7 +158,7 @@ Proxies
 PlayerPosition
 {
 "scale" "1"
-"resultVar" "$pastpos"
+"resultVar" "$pos"
 }
 PlayerSpeed
 {
@@ -172,106 +171,50 @@ Multiply
 "srcVar2" "$playerspeed"
 "resultVar" "$playerspeed2"
 }
-Clamp
+Subtract // Movement since the last draw
 {
-"srcVar1" "$zero"
-"min" "$pastpos[0]"
-"max" "$pastpos[0]"
-"resultVar" "$currentposX"
-}
-Clamp
-{
-"srcVar1" "$zero"
-"min" "$pastpos[1]"
-"max" "$pastpos[1]"
-"resultVar" "$currentposY"
-}
-Clamp
-{
-"srcVar1" "$zero"
-"min" "$pastpos[2]"
-"max" "$pastpos[2]"
-"resultVar" "$currentposZ"
-}
-Subtract
-{
-"srcVar1" "$currentposX"
-"srcVar2" "$pastposX"
-"resultVar" "$subposX"
-}
-Subtract
-{
-"srcVar1" "$currentposY"
-"srcVar2" "$pastposY"
-"resultVar" "$subposY"
-}
-Subtract
-{
-"srcVar1" "$currentposZ"
-"srcVar2" "$pastposZ"
-"resultVar" "$subposZ"
+"srcVar1" "$pos"
+"srcVar2" "$lastpos"
+"resultVar" "$step"
 }
 Equals
 {
-"srcVar1" "$currentposX"
-"resultVar" "$pastposX"
-}
-Equals
-{
-"srcVar1" "$currentposY"
-"resultVar" "$pastposY"
-}
-Equals
-{
-"srcVar1" "$currentposZ"
-"resultVar" "$pastposZ"
+"srcVar1" "$pos"
+"resultVar" "$lastpos"
 }
 Multiply
 {
-"srcVar1" "$subposX"
-"srcVar2" "$subposX"
+"srcVar1" "$step"
+"srcVar2" "$step"
+"resultVar" "$step2"
+}
+Clamp
+{
+"srcVar1" "$zero"
+"min" "$step2[0]"
+"max" "$step2[0]"
 "resultVar" "$posx2"
 }
-Multiply
+Clamp
 {
-"srcVar1" "$subposY"
-"srcVar2" "$subposY"
+"srcVar1" "$zero"
+"min" "$step2[1]"
+"max" "$step2[1]"
 "resultVar" "$posy2"
 }
-Multiply
+Clamp
 {
-"srcVar1" "$subposZ"
-"srcVar2" "$subposZ"
+"srcVar1" "$zero"
+"min" "$step2[2]"
+"max" "$step2[2]"
 "resultVar" "$posz2"
 }
-Add
+Clamp
 {
-"srcVar1" "$posx2"
-"srcVar2" "$posy2"
-"resultVar" "$distmovesumtemp"
-}
-Add
-{
-"srcVar1" "$distmovesumtemp"
-"srcVar2" "$posz2"
-"resultVar" "$distmovesumtemp"
-}
-SelectFirstIfNonZero
-{
-"srcVar1" "$playerspeed2"
-"srcVar2" "$one"
-"resultVar" "$playerspeed2"
-}
-Equals // Distance moved since the last draw
-{
-"srcVar1" "$distmovesumtemp"
-"resultVar" "$moved"
-}
-SelectFirstIfNonZero
-{
-"srcVar1" "$distmovesumtemp"
-"srcVar2" "$one"
-"resultVar" "$distmovesumtemp"
+"srcVar1" "$zero"
+"min" "$step[2]"
+"max" "$step[2]"
+"resultVar" "$stepZ"
 }
 Add
 {
@@ -279,206 +222,388 @@ Add
 "srcVar2" "$posy2"
 "resultVar" "$hd2"
 }
-Divide	// Determine frame time by dividing game velocity by change in position
+Add
 {
-"srcVar1" "$distmovesumtemp"
+"srcVar1" "$hd2"
+"srcVar2" "$posz2"
+"resultVar" "$dist2"
+}
+LessOrEqual // Sometimes this is drawn again before your position updates
+{
+"lessEqualVar" "$one"
+"greaterVar" "$zero"
+"srcVar1" "$dist2"
+"srcVar2" "$tiny"
+"resultVar" "$repeat"
+}
+LinearRamp
+{
+"rate" "1000"
+"initialValue" "0"
+"resultVar" "$now"
+}
+Subtract
+{
+"srcVar1" "$now"
+"srcVar2" "$lastnow"
+"resultVar" "$faded"
+}
+Equals
+{
+"srcVar1" "$now"
+"resultVar" "$lastnow"
+}
+Multiply // Walking on a slope: compare the distance your speed gives with the distance you really moved
+{
+"srcVar1" "$faded"
+"srcVar2" "$playerspeed"
+"resultVar" "$temp"
+}
+Add
+{
+"srcVar1" "$gpath"
+"srcVar2" "$temp"
+"resultVar" "$gpath"
+}
+Subtract
+{
+"srcVar1" "$pos"
+"srcVar2" "$gpos"
+"resultVar" "$step2"
+}
+Multiply
+{
+"srcVar1" "$step2"
+"srcVar2" "$step2"
+"resultVar" "$step2"
+}
+Multiply
+{
+"srcVar1" "$step2"
+"srcVar2" "$groundweight"
+"resultVar" "$step2"
+}
+Clamp
+{
+"srcVar1" "$zero"
+"min" "$step2[0]"
+"max" "$step2[0]"
+"resultVar" "$limit"
+}
+Clamp
+{
+"srcVar1" "$zero"
+"min" "$step2[1]"
+"max" "$step2[1]"
+"resultVar" "$temp"
+}
+Add
+{
+"srcVar1" "$limit"
+"srcVar2" "$temp"
+"resultVar" "$limit"
+}
+Clamp
+{
+"srcVar1" "$zero"
+"min" "$step2[2]"
+"max" "$step2[2]"
+"resultVar" "$temp"
+}
+Add
+{
+"srcVar1" "$limit"
+"srcVar2" "$temp"
+"resultVar" "$limit"
+}
+Multiply
+{
+"srcVar1" "$gpath"
+"srcVar2" "$gpath"
+"resultVar" "$temp"
+}
+LessOrEqual // On the ground, your speed is closer to the horizontal distance than to the full one
+{
+"lessEqualVar" "$one"
+"greaterVar" "$zero"
+"srcVar1" "$temp"
+"srcVar2" "$limit"
+"resultVar" "$gnew"
+}
+Subtract // Use that once the check is done, on a frame where you moved
+{
+"srcVar1" "$now"
+"srcVar2" "$gtime"
+"resultVar" "$temp"
+}
+Multiply
+{
+"srcVar1" "$temp"
+"srcVar2" "$temp"
+"resultVar" "$temp"
+}
+LessOrEqual
+{
+"lessEqualVar" "$one"
+"greaterVar" "$zero"
+"srcVar1" "$groundcheck"
+"srcVar2" "$temp"
+"resultVar" "$gdone"
+}
+LessOrEqual
+{
+"lessEqualVar" "$gdone"
+"greaterVar" "$zero"
+"srcVar1" "$repeat"
+"srcVar2" "$zero"
+"resultVar" "$gdone"
+}
+LessOrEqual
+{
+"lessEqualVar" "$ground"
+"greaterVar" "$gnew"
+"srcVar1" "$gdone"
+"srcVar2" "$zero"
+"resultVar" "$ground"
+}
+Subtract // Jumping or getting launched: not on the ground anymore
+{
+"srcVar1" "$playerspeed2"
+"srcVar2" "$gspeed2"
+"resultVar" "$change"
+}
+Multiply
+{
+"srcVar1" "$change"
+"srcVar2" "$change"
+"resultVar" "$change"
+}
+LessOrEqual
+{
+"lessEqualVar" "$ground"
+"greaterVar" "$zero"
+"srcVar1" "$change"
+"srcVar2" "$groundjump"
+"resultVar" "$ground"
+}
+LessOrEqual // In the air, start over whenever your speed changes
+{
+"lessEqualVar" "$gdone"
+"greaterVar" "$one"
+"srcVar1" "$change"
+"srcVar2" "$groundsteady"
+"resultVar" "$temp"
+}
+LessOrEqual
+{
+"lessEqualVar" "$temp"
+"greaterVar" "$gdone"
+"srcVar1" "$ground"
+"srcVar2" "$zero"
+"resultVar" "$gdone"
+}
+LessOrEqual // Start the next check from here
+{
+"lessEqualVar" "$gpos"
+"greaterVar" "$pos"
+"srcVar1" "$gdone"
+"srcVar2" "$zero"
+"resultVar" "$gpos"
+}
+LessOrEqual
+{
+"lessEqualVar" "$gtime"
+"greaterVar" "$now"
+"srcVar1" "$gdone"
+"srcVar2" "$zero"
+"resultVar" "$gtime"
+}
+LessOrEqual
+{
+"lessEqualVar" "$gspeed2"
+"greaterVar" "$playerspeed2"
+"srcVar1" "$gdone"
+"srcVar2" "$zero"
+"resultVar" "$gspeed2"
+}
+LessOrEqual
+{
+"lessEqualVar" "$gpath"
+"greaterVar" "$zero"
+"srcVar1" "$gdone"
+"srcVar2" "$zero"
+"resultVar" "$gpath"
+}
+LessOrEqual // On the ground, ignore height changes
+{
+"lessEqualVar" "$stepZ"
+"greaterVar" "$zero"
+"srcVar1" "$ground"
+"srcVar2" "$zero"
+"resultVar" "$stepZ"
+}
+LessOrEqual
+{
+"lessEqualVar" "$posz2"
+"greaterVar" "$zero"
+"srcVar1" "$ground"
+"srcVar2" "$zero"
+"resultVar" "$posz2"
+}
+LessOrEqual
+{
+"lessEqualVar" "$dist2"
+"greaterVar" "$hd2"
+"srcVar1" "$ground"
+"srcVar2" "$zero"
+"resultVar" "$dist2"
+}
+SelectFirstIfNonZero
+{
+"srcVar1" "$playerspeed2"
+"srcVar2" "$one"
+"resultVar" "$playerspeed2"
+}
+SelectFirstIfNonZero
+{
+"srcVar1" "$dist2"
+"srcVar2" "$one"
+"resultVar" "$dist2"
+}
+Divide // Frame time squared: distance moved divided by speed
+{
+"srcVar1" "$dist2"
 "srcVar2" "$playerspeed2"
 "resultVar" "$frametime"
 }
-Divide	// Divide xy position change by the frame time to calculate velocity^2
+Divide // Horizontal speed squared
 {
 "srcVar1" "$hd2"
 "srcVar2" "$frametime"
-"resultVar" "$addsvelocity"
+"resultVar" "$speed2"
 }
-LessOrEqual // Start from total speed, or from 1 when not moving horizontally
+Clamp // Babylonian Method to square root, starting from the last reading. 6 passes settle it at any speed
+{
+"srcVar1" "$lastguess"
+"min" "200"
+"max" "$playerspeed"
+"resultVar" "$guess"
+}
+LessOrEqual
 {
 "lessEqualVar" "$one"
-"greaterVar" "$playerspeed"
+"greaterVar" "$guess"
 "srcVar1" "$hd2"
 "srcVar2" "$tiny"
-"resultVar" "$initguess"
-}
-Divide // Babylonian Method to square root
-{
-"srcVar1" "$addsvelocity"
-"srcVar2" "$initguess"
-"resultVar" "$right"
-}
-Add
-{
-"srcVar1" "$initguess"
-"srcVar2" "$right"
-"resultVar" "$right"
-}
-Multiply
-{
-"srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
-}
-// Repeat the square root step so it settles at any frame rate (10 passes in total)
-Divide
-{
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
-}
-Add
-{
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
-}
-Multiply
-{
-"srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
+"resultVar" "$guess"
 }
 Divide
 {
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
+"srcVar1" "$speed2"
+"srcVar2" "$guess"
+"resultVar" "$temp"
 }
 Add
 {
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
+"srcVar1" "$guess"
+"srcVar2" "$temp"
+"resultVar" "$temp"
 }
 Multiply
 {
 "srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
+"srcVar2" "$temp"
+"resultVar" "$guess"
 }
 Divide
 {
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
+"srcVar1" "$speed2"
+"srcVar2" "$guess"
+"resultVar" "$temp"
 }
 Add
 {
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
+"srcVar1" "$guess"
+"srcVar2" "$temp"
+"resultVar" "$temp"
 }
 Multiply
 {
 "srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
+"srcVar2" "$temp"
+"resultVar" "$guess"
 }
 Divide
 {
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
+"srcVar1" "$speed2"
+"srcVar2" "$guess"
+"resultVar" "$temp"
 }
 Add
 {
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
+"srcVar1" "$guess"
+"srcVar2" "$temp"
+"resultVar" "$temp"
 }
 Multiply
 {
 "srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
+"srcVar2" "$temp"
+"resultVar" "$guess"
 }
 Divide
 {
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
+"srcVar1" "$speed2"
+"srcVar2" "$guess"
+"resultVar" "$temp"
 }
 Add
 {
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
+"srcVar1" "$guess"
+"srcVar2" "$temp"
+"resultVar" "$temp"
 }
 Multiply
 {
 "srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
+"srcVar2" "$temp"
+"resultVar" "$guess"
 }
 Divide
 {
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
+"srcVar1" "$speed2"
+"srcVar2" "$guess"
+"resultVar" "$temp"
 }
 Add
 {
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
+"srcVar1" "$guess"
+"srcVar2" "$temp"
+"resultVar" "$temp"
 }
 Multiply
 {
 "srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
+"srcVar2" "$temp"
+"resultVar" "$guess"
 }
 Divide
 {
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
+"srcVar1" "$speed2"
+"srcVar2" "$guess"
+"resultVar" "$temp"
 }
 Add
 {
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
+"srcVar1" "$guess"
+"srcVar2" "$temp"
+"resultVar" "$temp"
 }
 Multiply
 {
 "srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
-}
-Divide
-{
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
-}
-Add
-{
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
-}
-Multiply
-{
-"srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
-}
-Divide
-{
-"srcVar1" "$addsvelocity"
-"srcVar2" "$guessholder"
-"resultVar" "$right"
-}
-Add
-{
-"srcVar1" "$guessholder"
-"srcVar2" "$right"
-"resultVar" "$right"
-}
-Multiply
-{
-"srcVar1" "$half"
-"srcVar2" "$right"
-"resultVar" "$guessholder"
+"srcVar2" "$temp"
+"resultVar" "$guess"
 }
 Clamp // Frame time, by square root. Starts from the usual frame time, so two passes are enough
 {
@@ -487,141 +612,111 @@ Clamp // Frame time, by square root. Starts from the usual frame time, so two pa
 "max" "0.01"
 "resultVar" "$dtsquared"
 }
-Equals
+Divide
+{
+"srcVar1" "$dtsquared"
+"srcVar2" "$dtusual"
+"resultVar" "$temp"
+}
+Add
 {
 "srcVar1" "$dtusual"
+"srcVar2" "$temp"
+"resultVar" "$temp"
+}
+Multiply
+{
+"srcVar1" "$half"
+"srcVar2" "$temp"
 "resultVar" "$dt"
 }
 Divide
 {
 "srcVar1" "$dtsquared"
 "srcVar2" "$dt"
-"resultVar" "$dttemp"
+"resultVar" "$temp"
 }
 Add
 {
 "srcVar1" "$dt"
-"srcVar2" "$dttemp"
-"resultVar" "$dttemp"
+"srcVar2" "$temp"
+"resultVar" "$temp"
 }
 Multiply
 {
 "srcVar1" "$half"
-"srcVar2" "$dttemp"
-"resultVar" "$dt"
-}
-Divide
-{
-"srcVar1" "$dtsquared"
-"srcVar2" "$dt"
-"resultVar" "$dttemp"
-}
-Add
-{
-"srcVar1" "$dt"
-"srcVar2" "$dttemp"
-"resultVar" "$dttemp"
-}
-Multiply
-{
-"srcVar1" "$half"
-"srcVar2" "$dttemp"
+"srcVar2" "$temp"
 "resultVar" "$dt"
 }
 Divide // Position is drawn slightly behind velocity, so gravity skews the reading in the air. Correct for it
 {
-"srcVar1" "$subposZ"
+"srcVar1" "$stepZ"
 "srcVar2" "$dt"
-"resultVar" "$gravfix"
+"resultVar" "$temp"
 }
 Multiply
 {
-"srcVar1" "$gravfix"
-"srcVar2" "$guessholder"
-"resultVar" "$gravfix"
+"srcVar1" "$temp"
+"srcVar2" "$guess"
+"resultVar" "$temp"
 }
 Divide
 {
-"srcVar1" "$gravfix"
+"srcVar1" "$temp"
 "srcVar2" "$playerspeed2"
-"resultVar" "$gravfix"
+"resultVar" "$temp"
 }
 Multiply
 {
-"srcVar1" "$gravfix"
+"srcVar1" "$temp"
 "srcVar2" "$gravstep"
-"resultVar" "$gravfix"
+"resultVar" "$temp"
 }
 Clamp
 {
-"srcVar1" "$gravfix"
+"srcVar1" "$temp"
 "min" "-3"
 "max" "3"
-"resultVar" "$gravfix"
+"resultVar" "$temp"
 }
 Add
 {
-"srcVar1" "$guessholder"
-"srcVar2" "$gravfix"
-"resultVar" "$guessholder"
+"srcVar1" "$guess"
+"srcVar2" "$temp"
+"resultVar" "$guess"
+}
+Clamp
+{
+"srcVar1" "$guess"
+"min" "$zero"
+"max" "$playerspeed"
+"resultVar" "$guess"
 }
 Add // Add 0.5 so the display rounds to the nearest unit
 {
-"srcVar1" "$guessholder"
+"srcVar1" "$guess"
 "srcVar2" "$half"
-"resultVar" "$guessholder"
+"resultVar" "$guess"
 }
-Add
+LessOrEqual // If your position has not updated yet, this would read as 0. Keep the last reading then
 {
-"srcVar1" "$playerspeed"
-"srcVar2" "$half"
-"resultVar" "$playerspeed"
-}
-Clamp
-{
-"srcVar1" "$guessholder"
-"min" "$zero"
-"max" "$playerspeed"
-"resultVar" "$guessholder"
-}
-LinearRamp // Sometimes this is drawn again before your position updates, which would read as 0. Reuse the last reading then
-{
-"rate" "1000"
-"initialValue" "0"
-"resultVar" "$clockms"
-}
-LessOrEqual
-{
-"lessEqualVar" "$movedat"
-"greaterVar" "$clockms"
-"srcVar1" "$moved"
-"srcVar2" "$tiny"
+"lessEqualVar" "$now"
+"greaterVar" "$movedat"
+"srcVar1" "$repeat"
+"srcVar2" "$zero"
 "resultVar" "$movedat"
 }
 Subtract
 {
-"srcVar1" "$clockms"
+"srcVar1" "$now"
 "srcVar2" "$movedat"
-"resultVar" "$idle"
-}
-Abs
-{
-"srcVar1" "$idle"
-"resultVar" "$idle"
-}
-LessOrEqual
-{
-"lessEqualVar" "$one"
-"greaterVar" "$zero"
-"srcVar1" "$moved"
-"srcVar2" "$tiny"
-"resultVar" "$repeat"
+"resultVar" "$temp"
 }
 LessOrEqual
 {
 "lessEqualVar" "$repeat"
 "greaterVar" "$zero"
-"srcVar1" "$idle"
+"srcVar1" "$temp"
 "srcVar2" "$repeatlimit"
 "resultVar" "$repeat"
 }
@@ -630,20 +725,15 @@ LessOrEqual
 "lessEqualVar" "$zero"
 "greaterVar" "$repeat"
 "srcVar1" "$playerspeed"
-"srcVar2" "$one"
+"srcVar2" "$half"
 "resultVar" "$repeat"
 }
 LessOrEqual
 {
-"lessEqualVar" "$guessholder"
+"lessEqualVar" "$guess"
 "greaterVar" "$lastguess"
 "srcVar1" "$repeat"
-"srcVar2" "$half"
-"resultVar" "$guessholder"
-}
-Equals
-{
-"srcVar1" "$guessholder"
+"srcVar2" "$zero"
 "resultVar" "$lastguess"
 }
 LessOrEqual
@@ -651,58 +741,12 @@ LessOrEqual
 "lessEqualVar" "$dt"
 "greaterVar" "$lastdt"
 "srcVar1" "$repeat"
-"srcVar2" "$half"
-"resultVar" "$dt"
-}
-Equals
-{
-"srcVar1" "$dt"
+"srcVar2" "$zero"
 "resultVar" "$lastdt"
-}
-LessOrEqual
-{
-"lessEqualVar" "$posz2"
-"greaterVar" "$lastposz2"
-"srcVar1" "$repeat"
-"srcVar2" "$half"
-"resultVar" "$posz2"
-}
-Equals
-{
-"srcVar1" "$posz2"
-"resultVar" "$lastposz2"
-}
-LinearRamp // Refresh a fixed number of times per second, at any frame rate
-{
-"rate" "$refreshrate"
-"initialValue" "0"
-"resultVar" "$clock"
-}
-Int
-{
-"srcVar1" "$clock"
-"resultVar" "$clock"
-}
-Subtract
-{
-"srcVar1" "$clock"
-"srcVar2" "$lastclock"
-"resultVar" "$clockdiff"
-}
-Multiply // Squared, so it also works when the clock restarts on a new map
-{
-"srcVar1" "$clockdiff"
-"srcVar2" "$clockdiff"
-"resultVar" "$clockdiff"
-}
-Equals
-{
-"srcVar1" "$clock"
-"resultVar" "$lastclock"
 }
 Int // Whole number plus 0.5, so float rounding cannot make one digit disagree with the others
 {
-"srcVar1" "$guessholder"
+"srcVar1" "$lastguess"
 "resultVar" "$reading"
 }
 Add
@@ -723,37 +767,55 @@ Multiply
 "srcVar2" "$change"
 "resultVar" "$change"
 }
-LessOrEqual // Small changes: in the air, ignore the ones within $airhold. On flat ground, show every change
+LessOrEqual // Small changes: in the air, ignore the ones within $airhold. On the ground, show every change
 {
 "lessEqualVar" "$zero"
 "greaterVar" "$airhold"
 "srcVar1" "$posz2"
 "srcVar2" "$tiny"
-"resultVar" "$holdlimit"
+"resultVar" "$temp"
+}
+LessOrEqual
+{
+"lessEqualVar" "$temp"
+"greaterVar" "$hold"
+"srcVar1" "$repeat"
+"srcVar2" "$zero"
+"resultVar" "$hold"
 }
 LessOrEqual
 {
 "lessEqualVar" "$speed"
 "greaterVar" "$reading"
 "srcVar1" "$change"
-"srcVar2" "$holdlimit"
+"srcVar2" "$hold"
 "resultVar" "$smallshow"
 }
-LessOrEqual // Keep the shown speed until the clock moves on
+LinearRamp // Refresh a fixed number of times per second, at any frame rate. Keep the shown speed until then
+{
+"rate" "$refreshrate"
+"initialValue" "0"
+"resultVar" "$clock"
+}
+Int
+{
+"srcVar1" "$clock"
+"resultVar" "$clock"
+}
+LessOrEqual
 {
 "lessEqualVar" "$speed"
 "greaterVar" "$smallshow"
-"srcVar1" "$clockdiff"
-"srcVar2" "$zero"
+"srcVar1" "$clock"
+"srcVar2" "$lastclock"
 "resultVar" "$smallshow"
 }
-LinearRamp // Sudden changes: time how long they have lasted
+Equals
 {
-"rate" "1000"
-"initialValue" "0"
-"resultVar" "$now"
+"srcVar1" "$clock"
+"resultVar" "$lastclock"
 }
-LessOrEqual
+LessOrEqual // Sudden changes: time how long they have lasted
 {
 "lessEqualVar" "$now"
 "greaterVar" "$since"
@@ -783,7 +845,7 @@ Multiply
 }
 Subtract // Crouching in the air gives a false reading and also throws off the frame time. Show a sudden change at once if the frame time looks normal
 {
-"srcVar1" "$dt"
+"srcVar1" "$lastdt"
 "srcVar2" "$dtusual"
 "resultVar" "$dtoff"
 }
@@ -797,40 +859,40 @@ Multiply
 {
 "srcVar1" "$dtusual"
 "srcVar2" "$dtusual"
-"resultVar" "$dtlimit"
+"resultVar" "$temp"
 }
 Multiply
 {
-"srcVar1" "$dtlimit"
+"srcVar1" "$temp"
 "srcVar2" "$dttrust"
-"resultVar" "$dtlimit"
+"resultVar" "$temp"
 }
 LessOrEqual
 {
 "lessEqualVar" "$reading"
 "greaterVar" "$speed"
 "srcVar1" "$dtoff2"
-"srcVar2" "$dtlimit"
+"srcVar2" "$temp"
 "resultVar" "$bigshow"
 }
 Multiply // Too small to be sure (under 15%), so wait
 {
 "srcVar1" "$speed"
 "srcVar2" "$speed"
-"resultVar" "$sizelimit"
+"resultVar" "$temp"
 }
 Multiply
 {
-"srcVar1" "$sizelimit"
+"srcVar1" "$temp"
 "srcVar2" "$sizetrust"
-"resultVar" "$sizelimit"
+"resultVar" "$temp"
 }
 LessOrEqual
 {
 "lessEqualVar" "$speed"
 "greaterVar" "$bigshow"
 "srcVar1" "$change"
-"srcVar2" "$sizelimit"
+"srcVar2" "$temp"
 "resultVar" "$bigshow"
 }
 LessOrEqual // Show it anyway once it has lasted $jumpwait
@@ -900,9 +962,9 @@ Frac // Only the part after the decimal point is the signal
 LessOrEqual // Frac goes wrong on huge numbers (jump_sitood uses 99,999,999,999), so count those as no fraction
 {
 "lessEqualVar" "$fraction"
-"greaterVar" "$nofraction"
+"greaterVar" "$zero"
 "srcVar1" "$fraction"
-"srcVar2" "$fractionmax"
+"srcVar2" "$one"
 "resultVar" "$fraction"
 }
 LessOrEqual // Maps only use whole numbers, so ignore those and keep the last signal
@@ -913,21 +975,22 @@ LessOrEqual // Maps only use whole numbers, so ignore those and keep the last si
 "srcVar2" "$signalmax"
 "resultVar" "$signal"
 }
-Abs
+Multiply // Thousandths, so that water looks the same whatever is sent. Class is the last digit
 {
 "srcVar1" "$signal"
+"srcVar2" "$const_thou"
 "resultVar" "$class"
 }
-Multiply // Thousandths, so that water looks the same whatever is sent
-{
-"srcVar1" "$class"
-"srcVar2" "$thousand"
-"resultVar" "$class"
-}
-Add // Round to the nearest whole number
+Add
 {
 "srcVar1" "$class"
 "srcVar2" "$half"
+"resultVar" "$class"
+}
+WrapMinMax
+{
+"srcVar1" "$class"
+"maxVal" "$const_ten"
 "resultVar" "$class"
 }
 Int
@@ -935,38 +998,10 @@ Int
 "srcVar1" "$class"
 "resultVar" "$class"
 }
-Divide // Class is the last digit
-{
-"srcVar1" "$class"
-"srcVar2" "$const_ten"
-"resultVar" "$switches"
-}
-Int // Everything in front of it: on/off switches
-{
-"srcVar1" "$switches"
-"resultVar" "$switches"
-}
-Multiply
-{
-"srcVar1" "$switches"
-"srcVar2" "$const_ten"
-"resultVar" "$part"
-}
-Subtract
-{
-"srcVar1" "$class"
-"srcVar2" "$part"
-"resultVar" "$class"
-}
-Equals // Running speed for the class
-{
-"srcVar1" "$spyspeed"
-"resultVar" "$runspeed"
-}
-LessOrEqual
+LessOrEqual // Running speed for the class
 {
 "lessEqualVar" "$sniperspeed"
-"greaterVar" "$runspeed"
+"greaterVar" "$spyspeed"
 "srcVar1" "$class"
 "srcVar2" "$eight"
 "resultVar" "$runspeed"
@@ -1041,207 +1076,151 @@ Multiply // TF2 limits bhops to 1.2 times running speed
 "srcVar2" "$bhoplimit"
 "resultVar" "$fastspeed"
 }
-Subtract // Linear mode: $slowcolor up to running speed, then to $fastcolor at $fastspeed
+LessOrEqual // Linear mode: $slowcolor up to running speed, then to $fastcolor at $fastspeed
 {
-"srcVar1" "$speed"
-"srcVar2" "$runspeed"
-"resultVar" "$part"
-}
-Subtract
-{
-"srcVar1" "$fastspeed"
-"srcVar2" "$runspeed"
-"resultVar" "$span"
-}
-Divide
-{
-"srcVar1" "$part"
-"srcVar2" "$span"
-"resultVar" "$part"
-}
-Clamp
-{
-"srcVar1" "$part"
-"min" "0"
-"max" "1"
-"resultVar" "$part"
-}
-Subtract
-{
-"srcVar1" "$fastcolor"
-"srcVar2" "$slowcolor"
-"resultVar" "$colorstep"
-}
-Clamp
-{
-"srcVar1" "$zero"
-"min" "$part"
-"max" "$part"
-"resultVar" "$blend"
-}
-Multiply
-{
-"srcVar1" "$colorstep"
-"srcVar2" "$blend"
-"resultVar" "$colorstep"
-}
-Add
-{
-"srcVar1" "$slowcolor"
-"srcVar2" "$colorstep"
-"resultVar" "$basecolor"
-}
-Subtract // then to $breakcolor, up to $breakspeed
-{
+"lessEqualVar" "$runspeed"
+"greaterVar" "$fastspeed"
 "srcVar1" "$speed"
 "srcVar2" "$fastspeed"
-"resultVar" "$part"
-}
-Subtract
-{
-"srcVar1" "$breakspeed"
-"srcVar2" "$fastspeed"
-"resultVar" "$span"
-}
-Divide
-{
-"srcVar1" "$part"
-"srcVar2" "$span"
-"resultVar" "$part"
-}
-Clamp
-{
-"srcVar1" "$part"
-"min" "0"
-"max" "1"
-"resultVar" "$part"
-}
-Subtract
-{
-"srcVar1" "$breakcolor"
-"srcVar2" "$basecolor"
-"resultVar" "$colorstep"
-}
-Clamp
-{
-"srcVar1" "$zero"
-"min" "$part"
-"max" "$part"
-"resultVar" "$blend"
-}
-Multiply
-{
-"srcVar1" "$colorstep"
-"srcVar2" "$blend"
-"resultVar" "$colorstep"
-}
-Add
-{
-"srcVar1" "$basecolor"
-"srcVar2" "$colorstep"
-"resultVar" "$basecolor"
-}
-Subtract // then to $maxcolor, up to $topspeed
-{
-"srcVar1" "$speed"
-"srcVar2" "$breakspeed"
-"resultVar" "$part"
-}
-Subtract
-{
-"srcVar1" "$topspeed"
-"srcVar2" "$breakspeed"
-"resultVar" "$span"
-}
-Divide
-{
-"srcVar1" "$part"
-"srcVar2" "$span"
-"resultVar" "$part"
-}
-Clamp
-{
-"srcVar1" "$part"
-"min" "0"
-"max" "1"
-"resultVar" "$part"
-}
-Subtract
-{
-"srcVar1" "$maxcolor"
-"srcVar2" "$basecolor"
-"resultVar" "$colorstep"
-}
-Clamp
-{
-"srcVar1" "$zero"
-"min" "$part"
-"max" "$part"
-"resultVar" "$blend"
-}
-Multiply
-{
-"srcVar1" "$colorstep"
-"srcVar2" "$blend"
-"resultVar" "$colorstep"
-}
-Add
-{
-"srcVar1" "$basecolor"
-"srcVar2" "$colorstep"
-"resultVar" "$basecolor"
-}
-Subtract // Demoman uses the sticky ranges, Soldier the rocket ranges
-{
-"srcVar1" "$class"
-"srcVar2" "$four"
-"resultVar" "$part"
-}
-Multiply
-{
-"srcVar1" "$part"
-"srcVar2" "$part"
 "resultVar" "$part"
 }
 LessOrEqual
 {
-"lessEqualVar" "$stickynearstart"
-"greaterVar" "$rocketnearstart"
+"lessEqualVar" "$fastspeed"
+"greaterVar" "$breakspeed"
+"srcVar1" "$speed"
+"srcVar2" "$fastspeed"
+"resultVar" "$span"
+}
+LessOrEqual
+{
+"lessEqualVar" "$slowcolor"
+"greaterVar" "$fastcolor"
+"srcVar1" "$speed"
+"srcVar2" "$fastspeed"
+"resultVar" "$fromcolor"
+}
+LessOrEqual // then to $breakcolor, up to $breakspeed
+{
+"lessEqualVar" "$fastcolor"
+"greaterVar" "$breakcolor"
+"srcVar1" "$speed"
+"srcVar2" "$fastspeed"
+"resultVar" "$basecolor"
+}
+LessOrEqual // then to $maxcolor, up to $topspeed
+{
+"lessEqualVar" "$part"
+"greaterVar" "$breakspeed"
+"srcVar1" "$speed"
+"srcVar2" "$breakspeed"
+"resultVar" "$part"
+}
+LessOrEqual
+{
+"lessEqualVar" "$span"
+"greaterVar" "$topspeed"
+"srcVar1" "$speed"
+"srcVar2" "$breakspeed"
+"resultVar" "$span"
+}
+LessOrEqual
+{
+"lessEqualVar" "$fromcolor"
+"greaterVar" "$breakcolor"
+"srcVar1" "$speed"
+"srcVar2" "$breakspeed"
+"resultVar" "$fromcolor"
+}
+LessOrEqual
+{
+"lessEqualVar" "$basecolor"
+"greaterVar" "$maxcolor"
+"srcVar1" "$speed"
+"srcVar2" "$breakspeed"
+"resultVar" "$basecolor"
+}
+Subtract // Blend between the two
+{
+"srcVar1" "$span"
+"srcVar2" "$part"
+"resultVar" "$span"
+}
+Subtract
+{
+"srcVar1" "$speed"
+"srcVar2" "$part"
+"resultVar" "$part"
+}
+Divide
+{
 "srcVar1" "$part"
-"srcVar2" "$zero"
+"srcVar2" "$span"
+"resultVar" "$part"
+}
+Clamp
+{
+"srcVar1" "$part"
+"min" "0"
+"max" "1"
+"resultVar" "$part"
+}
+Clamp
+{
+"srcVar1" "$zero"
+"min" "$part"
+"max" "$part"
+"resultVar" "$blend"
+}
+Subtract
+{
+"srcVar1" "$basecolor"
+"srcVar2" "$fromcolor"
+"resultVar" "$colorstep"
+}
+Multiply
+{
+"srcVar1" "$colorstep"
+"srcVar2" "$blend"
+"resultVar" "$colorstep"
+}
+Add
+{
+"srcVar1" "$fromcolor"
+"srcVar2" "$colorstep"
+"resultVar" "$basecolor"
+}
+LessOrEqual // Demoman uses the sticky ranges, Soldier the rocket ranges
+{
+"lessEqualVar" "$rocketnearstart"
+"greaterVar" "$stickynearstart"
+"srcVar1" "$class"
+"srcVar2" "$three"
 "resultVar" "$nearstart"
 }
 LessOrEqual
 {
-"lessEqualVar" "$stickygoodstart"
-"greaterVar" "$rocketgoodstart"
-"srcVar1" "$part"
-"srcVar2" "$zero"
+"lessEqualVar" "$rocketgoodstart"
+"greaterVar" "$stickygoodstart"
+"srcVar1" "$class"
+"srcVar2" "$three"
 "resultVar" "$goodstart"
 }
 LessOrEqual
 {
-"lessEqualVar" "$stickygoodend"
-"greaterVar" "$rocketgoodend"
-"srcVar1" "$part"
-"srcVar2" "$zero"
+"lessEqualVar" "$rocketgoodend"
+"greaterVar" "$stickygoodend"
+"srcVar1" "$class"
+"srcVar2" "$three"
 "resultVar" "$goodend"
 }
 LessOrEqual
 {
-"lessEqualVar" "$stickynearend"
-"greaterVar" "$rocketnearend"
-"srcVar1" "$part"
-"srcVar2" "$zero"
+"lessEqualVar" "$rocketnearend"
+"greaterVar" "$stickynearend"
+"srcVar1" "$class"
+"srcVar2" "$three"
 "resultVar" "$nearend"
-}
-LessOrEqual
-{
-"lessEqualVar" "$stickyspeed"
-"greaterVar" "$zero"
-"srcVar1" "$part"
-"srcVar2" "$zero"
-"resultVar" "$projectile"
 }
 LessOrEqual // Rocket and sticky speed: the same speed ranges as Momentum Mod
 {
@@ -1275,6 +1254,38 @@ LessOrEqual
 "srcVar2" "$speed"
 "resultVar" "$rangecolor"
 }
+LessOrEqual // Use them if they are turned on for this class
+{
+"lessEqualVar" "$stickyspeed"
+"greaterVar" "$zero"
+"srcVar1" "$class"
+"srcVar2" "$four"
+"resultVar" "$projectile"
+}
+LessOrEqual
+{
+"lessEqualVar" "$zero"
+"greaterVar" "$projectile"
+"srcVar1" "$class"
+"srcVar2" "$three"
+"resultVar" "$projectile"
+}
+LessOrEqual
+{
+"lessEqualVar" "$rocketspeed"
+"greaterVar" "$projectile"
+"srcVar1" "$class"
+"srcVar2" "$two"
+"resultVar" "$projectile"
+}
+LessOrEqual
+{
+"lessEqualVar" "$zero"
+"greaterVar" "$projectile"
+"srcVar1" "$class"
+"srcVar2" "$one"
+"resultVar" "$projectile"
+}
 LessOrEqual // Linear mode or off
 {
 "lessEqualVar" "$offcolor"
@@ -1282,26 +1293,6 @@ LessOrEqual // Linear mode or off
 "srcVar1" "$colormode"
 "srcVar2" "$zero"
 "resultVar" "$basecolor"
-}
-Subtract // Use them if they are turned on for this class
-{
-"srcVar1" "$class"
-"srcVar2" "$two"
-"resultVar" "$part"
-}
-Multiply
-{
-"srcVar1" "$part"
-"srcVar2" "$part"
-"resultVar" "$part"
-}
-LessOrEqual
-{
-"lessEqualVar" "$rocketspeed"
-"greaterVar" "$projectile"
-"srcVar1" "$part"
-"srcVar2" "$zero"
-"resultVar" "$projectile"
 }
 LessOrEqual
 {
@@ -1311,18 +1302,7 @@ LessOrEqual
 "srcVar2" "$projectile"
 "resultVar" "$basecolor"
 }
-Subtract // Flash: fade the recent change in speed over time, at any frame rate
-{
-"srcVar1" "$now"
-"srcVar2" "$lastnow"
-"resultVar" "$faded"
-}
-Equals
-{
-"srcVar1" "$now"
-"resultVar" "$lastnow"
-}
-Divide
+Divide // Flash: fade the recent change in speed over time, at any frame rate
 {
 "srcVar1" "$faded"
 "srcVar2" "$flashfade"
